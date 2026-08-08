@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Apex Transformations | Scroll Experience</title>
+  <script>
+    window.addEventListener('error', function(e) { 
+      document.body.innerHTML += '<div style="position:fixed;top:100px;left:0;background:red;color:white;z-index:9999;padding:20px;">ERROR: ' + e.message + '<br>' + e.filename + ':' + e.lineno + '</div>'; 
+    });
+    window.addEventListener('unhandledrejection', function(e) { 
+      document.body.innerHTML += '<div style="position:fixed;top:150px;left:0;background:red;color:white;z-index:9999;padding:20px;">PROMISE ERR: ' + (e.reason && e.reason.stack ? e.reason.stack : e.reason) + '</div>'; 
+    });
+  </script>
+  <meta name="description" content="Experience the interactive scroll-driven transformation of the APEX-01 hypercar. Precision engineering, neural synthesis, and extreme aerodynamics." />
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="main-header">
+    <a href="#" class="brand-logo" id="brand-logo-link" aria-label="APEX Motors Homepage">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+      </div>
+      <span class="brand-title">APEX<span>//VECTRA</span></span>
+    </a>
+
+    <div class="nav-controls">
+      <div class="sys-status-pill" id="sys-status-pill">
+        <span class="pulse-dot"></span>
+        <span id="sys-status-text">INITIALIZING ENGINE...</span>
+      </div>
+
+      <!-- Sound Toggle -->
+      <button class="icon-btn" id="audio-toggle-btn" aria-label="Toggle Sound Effects" title="Toggle Sound Effects">
+        <svg id="sound-icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg id="sound-icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+      </button>
+
+      <!-- Aspect Ratio Fit Toggle -->
+      <button class="icon-btn" id="fit-toggle-btn" aria-label="Toggle Aspect Fit / Cover" title="Toggle Aspect Fit / Cover">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <path d="M15 3v18"></path>
+          <path d="M9 3v18"></path>
+        </svg>
+      </button>
+
+      <!-- Fullscreen Toggle -->
+      <button class="icon-btn" id="fullscreen-btn" aria-label="Toggle Fullscreen" title="Toggle Fullscreen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+        </svg>
+      </button>
+
+      <!-- Tech Specs Drawer Button -->
+      <button class="icon-btn" id="specs-modal-btn" aria-label="Open Telemetry Specs" title="Telemetry Specs">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+      </button>
+
+      <!-- Pre-Order Action -->
+      <button class="btn-primary" id="reserve-btn">RESERVE APEX-01</button>
+    </div>
+  </header>
+
+  <!-- Sticky Progress HUD Indicator -->
+  <div class="hud-progress-wrapper" id="hud-progress-bar">
+    <span id="hud-progress-pct">0%</span>
+    <div class="progress-track-line">
+      <div class="progress-bar-fill" id="progress-bar-fill"></div>
+    </div>
+    <span class="uppercase-label" style="font-size: 0.65rem;">TRANSFORMATION</span>
+  </div>
+
+  <!-- Main Animation Section (Sticky Frame Animation Stage) -->
+  <main>
+    <section class="animation-section" id="animation-section" aria-label="Car Transformation Scroll Animation">
+      <div class="sticky-stage">
+        
+        <!-- High-Performance Fullscreen Canvas -->
+        <canvas id="hero-canvas"></canvas>
+
+        <!-- Initial Hero Viewport Overlay (Fades out as scroll begins) -->
+        <div class="hero-initial-overlay" id="hero-initial-overlay">
+          <div class="hero-header-box">
+            <div class="hero-tag">PROJECT APEX-01 // NEURAL EDITION</div>
+            <h1>AUTOMOTIVE SYNTHESIS</h1>
+            <p>From CAD vector blueprint to high-speed kinetic dominance. Scroll to command the assembly progression.</p>
+          </div>
+
+          <div class="scroll-indicator" id="scroll-prompt">
+            <span>SCROLL TO EXPERIENCE</span>
+            <div class="scroll-indicator-line"></div>
+          </div>
+        </div>
+
+        <!-- Floating Story Overlays (Tied to scroll ranges) -->
+        <div class="story-overlays-stage" id="story-overlays"></div>
+
+        <!-- Telemetry HUD Footer -->
+        <div class="hud-container">
+          <div class="hud-panel">
+            <div class="hud-stat-item">
+              <span class="hud-label">TELEMETRY</span>
+              <span class="hud-value cyan" id="hud-frame-count">FRAME 001 / 240</span>
+            </div>
+            <div class="hud-stat-item">
+              <span class="hud-label">PHASE</span>
+              <span class="hud-value" id="hud-phase-badge">01 ARCHITECTURE</span>
+            </div>
+          </div>
+
+          <div class="hud-panel">
+            <div class="hud-stat-item">
+              <span class="hud-label">VELOCITY EST.</span>
+              <span class="hud-value cyan" id="hud-speed-meter">0 KM/H</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Post-Animation Landing Section -->
+    <section class="post-section" id="post-transformation-section">
+      <div class="container">
+        
+        <!-- Section Header -->
+        <div class="section-header">
+          <span class="uppercase-label">THE APEX BENCHMARK</span>
+          <h2>FROM VISION TO MOTION</h2>
+          <p>Where intelligent design becomes performance. Engineering perfection sculpted by raw aerodynamic physics and quad-motor electric propulsion.</p>
+        </div>
+
+        <!-- Technical Specification Grid -->
+        <div class="spec-grid">
+          <div class="spec-card">
+            <div class="spec-num">1.89<span class="spec-unit">SEC</span></div>
+            <div class="spec-title">0 – 100 KM/H</div>
+            <div class="spec-desc">Instant torque delivery via independent quad-wheel motor vectoring.</div>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-num">380<span class="spec-unit">KM/H</span></div>
+            <div class="spec-title">TOP VELOCITY</div>
+            <div class="spec-desc">Electronically governed active downforce optimization at ultra-high speeds.</div>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-num">1,400<span class="spec-unit">HP</span></div>
+            <div class="spec-title">SYSTEM OUTPUT</div>
+            <div class="spec-desc">Dual solid-state inverter architecture delivering 1,800 Nm peak torque.</div>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-num">720<span class="spec-unit">KM</span></div>
+            <div class="spec-title">SOLID-STATE RANGE</div>
+            <div class="spec-desc">Next-generation silicon-anode battery pack with 800V ultra-fast charging.</div>
+          </div>
+        </div>
+
+        <!-- Interactive Innovation Matrix -->
+        <div class="features-section">
+          <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="tab-aero">AERODYNAMICS</button>
+            <button class="tab-btn" data-tab="tab-power">POWERTRAIN</button>
+            <button class="tab-btn" data-tab="tab-chassis">MONOCOQUE</button>
+            <button class="tab-btn" data-tab="tab-ai">NEURAL ENGINE</button>
+          </div>
+
+          <!-- Tab Content: Aero -->
+          <div class="tab-content active" id="tab-aero">
+            <div class="tab-info">
+              <h3>ACTIVE FLUID DYNAMICS</h3>
+              <p>The bodywork of the APEX-01 morphs dynamically in response to speed and yaw rate. Integrated active front diffusers and a dual-element rear wing balance downforce with low drag coefficient (0.21 Cd).</p>
+              <ul class="tech-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>1,250 kg peak downforce at 300 km/h</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Underbody Venturi tunnels with active ground effect flaps</span>
+                </li>
+              </ul>
+            </div>
+            <div class="tab-visual-card">
+              <div class="uppercase-label" style="margin-bottom: 1rem;">AIRFLOW SIMULATION MATRIX</div>
+              <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">[ VORTEX FLOW CANARDS: ENGAGED ]</p>
+            </div>
+          </div>
+
+          <!-- Tab Content: Power -->
+          <div class="tab-content" id="tab-power">
+            <div class="tab-info">
+              <h3>QUAD MOTOR TORQUE VECTORING</h3>
+              <p>Four independent permanent magnet motors calculate individual wheel torque 1,000 times per second, offering unmatched cornering agility and traction stability on any road surface.</p>
+              <ul class="tech-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Direct-drive planetary gear reduction per corner</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Silicon Carbide (SiC) high-efficiency inverters</span>
+                </li>
+              </ul>
+            </div>
+            <div class="tab-visual-card">
+              <div class="uppercase-label" style="margin-bottom: 1rem;">POWER DISTRIBUTION</div>
+              <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">[ TORQUE VECTORING: OPTIMAL ]</p>
+            </div>
+          </div>
+
+          <!-- Tab Content: Chassis -->
+          <div class="tab-content" id="tab-chassis">
+            <div class="tab-info">
+              <h3>CARBON-TITANIUM MONOCOQUE</h3>
+              <p>Formed from aerospace-grade carbon fiber woven with titanium threads (Carbo-Titanium), creating an ultra-rigid safety tub with a torsional stiffness exceeding 54,000 Nm per degree.</p>
+              <ul class="tech-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Ultralight chassis weighing under 180 kg</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Formula 1 style integrated aluminum crash structures</span>
+                </li>
+              </ul>
+            </div>
+            <div class="tab-visual-card">
+              <div class="uppercase-label" style="margin-bottom: 1rem;">RIGIDITY CORE</div>
+              <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">[ MONOCOQUE INTEGRITY: 100% ]</p>
+            </div>
+          </div>
+
+          <!-- Tab Content: AI -->
+          <div class="tab-content" id="tab-ai">
+            <div class="tab-info">
+              <h3>NEURAL TELEMETRY CORE</h3>
+              <p>An onboard neural processing unit monitors road conditions, tire degradation, and driver input to continuously adjust damper stiffness, power bias, and aerodynamic angles in sub-millisecond cycles.</p>
+              <ul class="tech-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>360-degree solid-state LiDAR array</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Over-the-air predictive suspension learning</span>
+                </li>
+              </ul>
+            </div>
+            <div class="tab-visual-card">
+              <div class="uppercase-label" style="margin-bottom: 1rem;">NEURAL PIPELINE</div>
+              <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">[ NPU PROCESSING: 250 TOPS ]</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reservation CTA Banner -->
+        <div class="cta-banner">
+          <span class="uppercase-label">LIMITED PRODUCTION RUN</span>
+          <h2>CLAIM YOUR APEX-01 ALLOCATION</h2>
+          <p>Production is strictly limited to 99 numbered units globally. Reserve your build slot today for priority delivery and customized track telemetry commissioning.</p>
+          <button class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1rem;" id="cta-reserve-trigger">CONFIGURE & RESERVE</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="brand-title" style="font-size: 1rem;">APEX<span>//VECTRA</span></div>
+      <div>&copy; 2026 APEX AUTOMOTIVE LABS INC. ALL RIGHTS RESERVED.</div>
+      <div style="display: flex; gap: 1.5rem; font-family: var(--font-mono);">
+        <a href="#" style="color: inherit; text-decoration: none;">MANIFESTO</a>
+        <a href="#" style="color: inherit; text-decoration: none;">TELEMETRY</a>
+        <a href="#" style="color: inherit; text-decoration: none;">PRIVACY</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Telemetry Specs Drawer Modal -->
+  <div class="modal-overlay" id="specs-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="uppercase-label" style="margin-bottom: 0.5rem;">TECHNICAL ARCHITECTURE</div>
+      <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">APEX-01 SPECIFICATION MATRIX</h3>
+
+      <table style="width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.88rem;">
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--border-glass);">
+            <td style="padding: 0.8rem 0; color: var(--text-muted);">FRAME COUNT</td>
+            <td style="padding: 0.8rem 0; text-align: right; color: var(--accent-cyan);" id="modal-frame-total">240 FRAMES @ 30 FPS</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-glass);">
+            <td style="padding: 0.8rem 0; color: var(--text-muted);">SOURCE RENDER</td>
+            <td style="padding: 0.8rem 0; text-align: right; color: var(--text-primary);">NEURAL VOLUMETRIC CAD</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-glass);">
+            <td style="padding: 0.8rem 0; color: var(--text-muted);">CHASSIS CODE</td>
+            <td style="padding: 0.8rem 0; text-align: right; color: var(--text-primary);">VX-889-CARBON</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-glass);">
+            <td style="padding: 0.8rem 0; color: var(--text-muted);">POWERTRAIN</td>
+            <td style="padding: 0.8rem 0; text-align: right; color: var(--text-primary);">QUAD SOLID-STATE ELECTRIC</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border-glass);">
+            <td style="padding: 0.8rem 0; color: var(--text-muted);">MAX RPM</td>
+            <td style="padding: 0.8rem 0; text-align: right; color: var(--text-primary);">22,000 RPM PER MOTOR</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.8rem 0; color: var(--text-muted);">DRAG SYSTEM</td>
+            <td style="padding: 0.8rem 0; text-align: right; color: var(--text-primary);">ADAPTIVE ACTIVE FLUIDICS</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Entry File -->
+  <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
